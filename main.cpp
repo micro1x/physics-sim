@@ -12,12 +12,12 @@ bool done {false};
 
 int main(int argc, char* argv[]) {
     
-    WindowResources resources = create_window();
+    resources window = windowResources();
+    //createTextEngine();
     SDL_Init(SDL_INIT_VIDEO);         
-    create_Menu(resources.renderer);
+    create_Menu(window.renderer);
 
-    SDL_RenderPresent(resources.renderer);
-
+    SDL_RenderPresent(window.renderer);
 
     while (!done) {
         SDL_Event event;
@@ -31,7 +31,7 @@ int main(int argc, char* argv[]) {
     }
 
     // Close and destroy the window
-    SDL_DestroyWindow(resources.window);
+    SDL_DestroyWindow(window.window);
 
     // Clean up
     SDL_Quit();

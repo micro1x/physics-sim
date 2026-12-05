@@ -1,12 +1,10 @@
 #include <iostream>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_render.h>
+#include <SDL3/SDL_gpu.h>
+#include <SDL3_ttf/SDL_ttf.h>
+#include "helper.h"
 
-struct WindowResources
-{
-    SDL_Window* window;
-    SDL_Renderer* renderer;
-};
 
 void getMousePos(float x, float y)
 {
@@ -14,7 +12,7 @@ void getMousePos(float x, float y)
     printf("Window Position -> X: %0f, Y: %0f\n", x, y);
 }
 
-WindowResources create_window()
+resources windowResources()
 {
     SDL_Window *window = SDL_CreateWindow(
         "Physics simulator",                  // window title
@@ -45,7 +43,6 @@ void create_Menu(SDL_Renderer* renderer)
     gravityButton = {860, 12, 180, 130};
     planetRotation = {1070, 12, 180, 130};
 
-
    
     SDL_RenderClear(renderer);
     SDL_SetRenderDrawColor(renderer, 89,90,88, SDL_ALPHA_OPAQUE);
@@ -59,8 +56,15 @@ void create_Menu(SDL_Renderer* renderer)
     SDL_RenderRect(renderer, &planetRotation);
     SDL_RenderFillRect(renderer, &planetRotation);
 }
-
-void createText()
+/*
+resources createTextEngine()
 {
-    std::cout << "";
+    SDL_GPUDevice *GPUDevice = SDL_CreateGPUDevice(
+        NULL,
+        true,
+        nullptr
+    );
+    std::cout << "GPUDevice Created" << "\n";
+    return GPUDevice; 
 }
+*/
