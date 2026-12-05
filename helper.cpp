@@ -56,15 +56,39 @@ void create_Menu(SDL_Renderer* renderer)
     SDL_RenderRect(renderer, &planetRotation);
     SDL_RenderFillRect(renderer, &planetRotation);
 }
-/*
-resources createTextEngine()
+
+TTF_TextEngine* createTextEngine(resources& res)
 {
-    SDL_GPUDevice *GPUDevice = SDL_CreateGPUDevice(
-        NULL,
+    if (!TTF_Init())
+    {
+        SDL_Log("SDL_ttf initialization failed: %s", SDL_GetError());
+        return nullptr;
+    }
+
+    res.GPUDevice = SDL_CreateGPUDevice(
+        SDL_GPU_SHADERFORMAT_SPIRV,
         true,
         nullptr
     );
-    std::cout << "GPUDevice Created" << "\n";
-    return GPUDevice; 
+
+    if (res.GPUDevice == nullptr)
+    {
+        SDL_Log("GPU device creation failed: %s", SDL_GetError());
+        TTF_Quit();
+        return nullptr;
+    }
+
+    TTF_TextEngine* textEngine = TTF_CreateGPUTextEngine(res.GPUDevice);
+
+    if (textEngine == nullptr)
+    {
+        SDL_Log("Text engine creation failed: %s", SDL_GetError());
+        SDL_DestroyGPUDevice(res.GPUDevice);
+        res.GPUDevice = nullptr;
+        TTF_Quit();
+        return nullptr;
+    }
+
+    SDL_Log("GPU text engine created successfully");
+    return textEngine;
 }
-*/
